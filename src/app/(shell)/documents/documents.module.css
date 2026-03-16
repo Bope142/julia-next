@@ -1,0 +1,31 @@
+.topbarBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: none;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+}
+
+.topbarBtn:hover {
+  background: var(--bg-card-hover);
+  color: var(--text);
+}
+
+.topbarBtnPrimary {
+  composes: topbarBtn;
+  background: var(--accent);
+  color: #fff;
+}
+
+.topbarBtnPrimary:hover {
+  background: var(--accent-light);
+  color: #fff;
+}

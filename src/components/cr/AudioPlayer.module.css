@@ -1,0 +1,126 @@
+.player {
+  position: fixed;
+  bottom: 0;
+  left: var(--sidebar-w);
+  right: 0;
+  height: 72px;
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: var(--blur-md);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-10);
+  gap: var(--space-8);
+  z-index: 35;
+}
+
+.info { display: flex; align-items: center; gap: var(--space-6); min-width: 200px; }
+.icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--accent-glow);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-light);
+  flex-shrink: 0;
+}
+.title { font-size: var(--font-md); font-weight: var(--weight-semibold); }
+.subtitle { font-size: var(--font-sm); color: var(--text-muted); }
+
+.controls { display: flex; align-items: center; gap: var(--space-6); }
+.btnSecondary {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.btnSecondary:hover { color: var(--text); }
+.btnPlay {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.btnPlay:hover { background: var(--accent-light); transform: scale(1.05); }
+
+.progress { flex: 1; display: flex; align-items: center; gap: var(--space-6); }
+.time { font-size: var(--font-sm); color: var(--text-muted); font-variant-numeric: tabular-nums; min-width: 40px; }
+.track {
+  flex: 1;
+  height: 4px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-xs);
+  position: relative;
+  cursor: pointer;
+}
+.trackFill {
+  height: 100%;
+  width: 35%;
+  background: var(--accent);
+  border-radius: var(--radius-xs);
+  position: relative;
+}
+.trackFill::after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  top: -3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--shadow-glow-sm);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.track:hover .trackFill::after { opacity: 1; }
+
+.speed {
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  font-family: var(--font-inter), 'Inter', sans-serif;
+}
+
+.transcribeBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 7px var(--space-7);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  white-space: nowrap;
+}
+.transcribeBtn:hover { background: var(--bg-card-hover); color: var(--text); }
+
+@media (max-width: 1024px) { .player { right: 0; } }
+@media (max-width: 900px) { .player { left: 0; } }

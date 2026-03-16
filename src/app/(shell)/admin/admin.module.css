@@ -1,0 +1,57 @@
+/* Shared admin topbar styles */
+.topbarBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: none;
+}
+
+.topbarBtnPrimary {
+  composes: topbarBtn;
+  background: var(--accent);
+  color: #fff;
+}
+
+.topbarBtnPrimary:hover {
+  background: var(--accent-light);
+}
+
+/* Period tabs for admin dashboard */
+.periodTabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+}
+
+.periodTab {
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  transition: all var(--transition);
+}
+
+.periodTab:hover {
+  color: var(--text-secondary);
+}
+
+.periodTabActive {
+  composes: periodTab;
+  background: var(--bg-elevated);
+  color: var(--text);
+}

@@ -1,0 +1,132 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ─── Header ────────────────────────────────────── */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--border);
+}
+.headerTitle {
+  font-size: var(--font-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--text);
+}
+.headerStats {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+}
+.stat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.statValue {
+  font-weight: var(--weight-semibold);
+  color: var(--text);
+}
+.statDot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* ─── Speaker Legend ────────────────────────────── */
+.speakerLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-6);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.speakerChip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+}
+.speakerDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.speakerName {
+  font-weight: var(--weight-medium);
+}
+
+/* ─── Utterances ────────────────────────────────── */
+.utterances {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.utterance {
+  padding: var(--space-4) 0;
+}
+.utterance.continuation {
+  padding-top: 0;
+}
+
+.utteranceHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--weight-semibold);
+  font-size: var(--font-xxs);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.speakerLabel {
+  font-size: var(--font-md);
+  font-weight: var(--weight-semibold);
+  color: var(--text);
+}
+
+.timestamp {
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.utteranceText {
+  font-size: var(--font-base);
+  line-height: var(--leading-relaxed);
+  color: var(--text-secondary);
+  padding-left: 40px; /* avatar (28) + gap (12) */
+}
+
+.utteranceText.indented {
+  padding-left: 40px;
+}
+
+/* ─── Separator between different speakers ────── */
+.utterance:not(.continuation) + .utterance:not(.continuation) {
+  border-top: 1px solid var(--border);
+}

@@ -1,0 +1,35 @@
+.page {
+  margin: -24px;
+}
+
+.layout {
+  display: flex;
+  padding-bottom: 72px; /* audio player height */
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  margin-right: 320px; /* validation panel width */
+}
+
+.content {
+  padding: 0 48px 80px;
+  max-width: 920px;
+}
+
+@media (max-width: 1024px) {
+  .main {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .page {
+    margin: -24px -16px;
+  }
+
+  .content {
+    padding: 0 24px 120px;
+  }
+}

@@ -1,0 +1,347 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  admin
+  manager
+  member
+}
+
+enum UserStatus {
+  active
+  inactive
+  pending
+}
+
+model User {
+  id          String     @id @default(cuid())
+  email       String     @unique
+  firstName   String
+  lastName    String
+  role        UserRole   @default(member)
+  status      UserStatus @default(active)
+  title       String?
+  initials    String
+  avatarColor String
+  crCount     Int        @default(0)
+  lastActive  DateTime   @default(now())
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  // Relations
+  notifications Notification[]
+}
+
+// ─── Reports ────────────────────────────────────────────
+
+enum ReportType {
+  strategique
+  quotidien
+  hebdo
+  operationnel
+  partenaire
+  fondateur
+}
+
+enum ReportStatus {
+  draft
+  generated
+  validated
+  archived
+}
+
+model Report {
+  id            String       @id @default(cuid())
+  title         String
+  type          ReportType
+  status        ReportStatus @default(draft)
+  date          DateTime
+  validatedDate String?
+  duration      Int          // minutes
+  summary       String?
+  hasAudio      Boolean      @default(false)
+  isFavorite    Boolean      @default(false)
+  isUnread      Boolean      @default(true)
+  wordCount     Int          @default(0)
+  aiConfidence  Int          @default(0)
+  sectionCount  Int          @default(0)
+
+  // JSONB columns (MVP)
+  decisions    Json @default("[]")
+  tasks        Json @default("[]")
+  quotes       Json @default("[]")
+  kpis         Json @default("[]")
+  timeline     Json @default("[]")
+  summaryCards Json @default("[]")
+  budget       Json @default("[]")
+
+  // Relations
+  participants ReportParticipant[]
+  sections     ReportSection[]
+  observations ReportObservation[]
+  validators   ReportValidator[]
+
+  // Metadata
+  createdBy String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ReportParticipant {
+  id       String @id @default(cuid())
+  name     String
+  role     String
+  initials String
+  color    String
+
+  report   Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  reportId String
+
+  @@index([reportId])
+}
+
+model ReportSection {
+  id      String @id @default(cuid())
+  number  Int
+  title   String
+  content String @default("")
+
+  report   Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  reportId String
+
+  @@index([reportId])
+}
+
+model ReportObservation {
+  id             String @id @default(cuid())
+  author         String
+  authorInitials String
+  authorColor    String
+  time           String
+  tag            String
+  tagColor       String
+  text           String
+
+  report   Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  reportId String
+
+  @@index([reportId])
+}
+
+model ReportValidator {
+  id        String  @id @default(cuid())
+  name      String
+  role      String
+  initials  String
+  color     String
+  validated Boolean @default(false)
+
+  report   Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  reportId String
+
+  @@index([reportId])
+}
+
+// ─── Notifications ──────────────────────────────────────
+
+enum NotificationType {
+  validation
+  generation
+  deadline
+  document
+  mention
+  recording
+  invitation
+}
+
+model Notification {
+  id          String           @id @default(cuid())
+  type        NotificationType
+  title       String
+  description String
+  read        Boolean          @default(false)
+  iconBg      String
+  iconColor   String
+  actionLabel String?
+  actionHref  String?
+
+  userId    String
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([userId, read])
+}
+
+// ─── Documents & Folders ────────────────────────────────
+
+model Folder {
+  id        String     @id @default(cuid())
+  name      String
+  iconBg    String
+  iconColor String
+
+  documents Document[]
+
+  createdBy String?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model Document {
+  id             String  @id @default(cuid())
+  name           String
+  ext            String
+  extLabel       String
+  size           String
+  author         String
+  authorInitials String
+  authorColor    String
+  tagColor       String
+  tagBg          String
+  iconBg         String
+  iconColor      String
+  fileUrl        String?
+
+  folder   Folder? @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  folderId String?
+
+  createdBy String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([folderId])
+}
+
+// ─── Recordings ─────────────────────────────────────────
+
+enum RecordingStatus {
+  draft
+  recording
+  uploaded
+  processing
+  completed
+  failed
+}
+
+enum SourceType {
+  audio
+  document
+}
+
+model Recording {
+  id          String          @id @default(cuid())
+  title       String
+  meetingType String
+  date        DateTime
+  time        String
+  location    String?
+  objective   String?
+  template    String
+  language    String          @default("fr")
+
+  // JSON fields (MVP)
+  options      Json @default("{}")
+  participants Json @default("[]")
+
+  // Source type (audio or document)
+  sourceType          SourceType    @default(audio)
+
+  // Audio metadata
+  duration    Int?
+  fileUrl     String?
+  fileSize    String?
+
+  // Document source fields (null for audio recordings)
+  sourceDocumentName  String?       // Original filename: "rapport-Q4.pdf"
+  sourceDocumentExt   String?       // "pdf", "docx", "txt"
+  sourceDocumentUrl   String?       // Path to uploaded document file
+  sourceText          String?       // Extracted text content (stored for reprocessing)
+  sourceTextLength    Int?          // Character count of extracted text
+
+  // Processing
+  status      RecordingStatus @default(draft)
+
+  // Transcription & Diarisation results (JSON)
+  transcript  Json?           // TranscriptResult — null si pas encore traité
+
+  // Processing metadata
+  wordCount   Int?
+  confidence  Float?          // 0-1 score moyen
+  processedAt DateTime?
+
+  // Link to generated report (nullable, set after generation)
+  reportId    String?         @unique
+
+  createdBy   String?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([status])
+  @@index([createdBy])
+}
+
+// ─── Memory (RAG) ──────────────────────────────────────
+
+enum MemorySourceType {
+  report
+  document
+  recording
+  transcript
+  upload
+}
+
+model MemoryDocument {
+  id          String           @id @default(cuid())
+  sourceType  MemorySourceType
+  sourceId    String           // ID of the source (reportId, documentId, recordingId)
+  title       String
+  summary     String?          // Short summary for search results display
+  contentHash String?          // Hash to detect changes and avoid re-indexing
+
+  // Metadata
+  date        DateTime?        // Date of the original document/meeting
+  author      String?
+  wordCount   Int              @default(0)
+  chunkCount  Int              @default(0)
+  language    String           @default("fr")
+
+  // Relations
+  chunks      MemoryChunk[]
+
+  indexedAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  @@unique([sourceType, sourceId])
+  @@index([sourceType])
+  @@index([date])
+}
+
+model MemoryChunk {
+  id         String @id @default(cuid())
+  content    String // Text content of this chunk
+  chunkIndex Int    // Order within the document (0, 1, 2...)
+  section    String? // Section title if applicable
+  tokenCount Int    @default(0)
+
+  // Parent document
+  memoryDocument   MemoryDocument @relation(fields: [memoryDocumentId], references: [id], onDelete: Cascade)
+  memoryDocumentId String
+
+  // Metadata for filtering
+  sourceType MemorySourceType // Denormalized for faster queries
+  sourceId   String           // Denormalized
+
+  createdAt  DateTime @default(now())
+
+  @@index([memoryDocumentId])
+  @@index([sourceType])
+  @@index([sourceId])
+}

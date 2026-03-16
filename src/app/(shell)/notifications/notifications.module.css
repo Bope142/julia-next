@@ -1,0 +1,17 @@
+.markAll {
+  padding: 7px 14px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  transition: all var(--transition);
+}
+
+.markAll:hover {
+  background: var(--bg-card-hover);
+  color: var(--text);
+}

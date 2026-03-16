@@ -1,0 +1,25 @@
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-9);
+  text-align: center;
+  transition: all var(--transition);
+}
+.card:hover { background: var(--bg-card-hover); }
+.value { font-size: var(--font-6xl); font-weight: 800; letter-spacing: var(--tracking-tighter); margin-bottom: var(--space-2); }
+.label { font-size: var(--font-sm); color: var(--text-secondary); margin-bottom: var(--space-4); }
+.trend {
+  font-size: var(--font-sm);
+  font-weight: var(--weight-semibold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+.up { color: var(--green); }
+.down { color: var(--red); }
+
+@media (max-width: 1024px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
